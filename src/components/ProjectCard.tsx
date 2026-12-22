@@ -1,4 +1,5 @@
 import type { Project } from '../types/project';
+import './ProjectCard.css';
 
 type ProjectCardProps = {
     project: Project;
@@ -6,19 +7,21 @@ type ProjectCardProps = {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
     return (
-        <article>
+        <article className="project-card">
             <h3>{project.title}</h3>
             <p>{project.description}</p>
             <a href={project.githubUrl}>GitHub</a>
             {project.demoUrl && (
                 <a href={project.demoUrl}>Demo</a>
                 )}
-            <ul>
+            <ul className="technology-list">
                 {project.technologies.map((technology) => (
                     <li key={technology}>{technology}</li>
                 ))}
             </ul>
-            <p>{project.status}</p>
+            <p className="project-status">
+                {project.status === 'completed' ? 'Completed' : 'In progress'}
+            </p>
         </article>
     );
 }

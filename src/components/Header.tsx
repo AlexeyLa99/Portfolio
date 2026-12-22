@@ -1,5 +1,6 @@
 import SocialLink from './SocialLink';
 import { SocialLinkData } from '../types/socialLink';
+import './Header.css';
 
 export default function Header() {
     const socialLinks: SocialLinkData[] = [
@@ -8,10 +9,10 @@ export default function Header() {
     ];
 
     return (
-        <header>
+        <header className="site-header container">
             <h2>Alexey Laikov</h2>
             <nav>
-                <ul>
+                <ul className="social-links">
                     {socialLinks.map((link) => (
                         <li key={link.href}>
                             <SocialLink label={link.label} href={link.href} />
