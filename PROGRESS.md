@@ -1,6 +1,6 @@
 # Portfolio — מעקב למידה ופיתוח
 
-**שלב נוכחי:** 03 — React Fundamentals
+**שלב נוכחי:** 04 — TypeScript
 
 ## תוכנית הלמידה
 
@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 01 | Environment Setup | סביבת React + TypeScript מקומית עובדת | הושלם |
 | 02 | Project Architecture | מבנה תיקיות והפרדת אחריות | הושלם |
-| 03 | React Fundamentals | קומפוננטות, Props, State ועמוד בית | בתהליך |
+| 03 | React Fundamentals | קומפוננטות, Props, State ועמוד בית | הושלם |
 | 04 | TypeScript | טיפוסים ומודל לפרויקטים | ממתין |
 | 05 | CSS & UI Design | עיצוב Walnut & Eucalyptus והתאמה למסכים | ממתין |
 | 06 | REST API & GitHub Integration | חיבור למידע נבחר מ־GitHub | ממתין |
@@ -68,7 +68,9 @@ Alexey הוסיף ל־`Hero` את `useState`, לחצן עם עדכון המבו�
 
 Alexey הוסיף `aria-expanded={showAbout}` ללחצן כדי לחשוף את מצב התוכן לטכנולוגיות מסייעות. בדיקת הטיפוסים ובניית הפרויקט עברו שוב.
 
-**הצעד הבא:** לסגור את שלב 03 באמצעות commit ומיזוג ל־`main`, ואז להתחיל את שלב 04 — TypeScript ומודל נתוני הפרויקטים.
+שלב 03 נסגר בהצלחה: אומת commit הפיתוח `8b64baf`, מיזוג ל־`main` ב־commit `cedcd08`, מחיקת ענף הפיתוח ועץ עבודה נקי מיד לאחר המיזוג. אין שאלות פתוחות בשלב זה.
+
+**הצעד הבא:** לפתוח ענף פיתוח לשלב 04 — TypeScript, להעמיק בטיפוסים ולבנות מודל נתונים לפרויקטים.
 
 ## יומן למידה
 
@@ -79,3 +81,5 @@ Alexey הוסיף `aria-expanded={showAbout}` ללחצן כדי לחשוף את 
 - שלב 01 — Alexey יצר והגדיר בעצמו את האפליקציה הראשונה תוך למידה של Node.js, npm, תלויות, JSX, קובצי תצורה ו־Git. אומתו npm run dev, npx tsc --noEmit, npm run build, npm run preview וה־commit הראשון. אין שאלות פתוחות בשלב ההקמה.
 
 - שלב 02 — הוחלט לעבוד בשיטת Feature Branch Workflow. אומתו יצירת ענף פיתוח והבסיס המשותף עם `main`. הופרדו `main.tsx`, `App.tsx` ו־`sections/Hero.tsx`. נלמד המבנה המתוכנן של התיקיות; בדיקות הטיפוסים והבנייה עברו. אומתו ה־commit, המיזוג ל־`main` ומחיקת ענף הפיתוח. אין שאלות פתוחות.
+
+- שלב 03 — Alexey תרגל Components, React Fragment, Props, Destructuring, רשימות עם `map` ו־`key`, State באמצעות `useState` ותצוגה מותנית. נוצרו `Header` ו־`SocialLink`, ונוסף לחצן היכרות נגיש ל־`Hero`. בדיקות הטיפוסים והבנייה עברו, ובדיקת התצוגה דווחה על ידי Alexey. אומתו המיזוג ומחיקת ענף הפיתוח. אין שאלות פתוחות.
