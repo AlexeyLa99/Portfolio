@@ -1,0 +1,41 @@
+:root {
+    --color-background: #F3EFE9;
+    --color-surface: #D5C7B8;
+    --color-walnut: #927963;
+    --color-eucalyptus: #527865;
+    --color-text: #292D32;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    background-image: radial-gradient(
+        ellipse at top right,
+        var(--color-surface),
+        transparent 55%
+    );
+    color: var(--color-text);
+    font-family: 'DM Sans Variable', sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 2rem;
+}
+
+main.container {
+    padding-bottom: 3rem;
+}
+
+@media (max-width: 560px) {
+    .container {
+        padding-inline: 1rem;
+    }
+}

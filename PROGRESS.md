@@ -10,7 +10,7 @@
 | 02 | Project Architecture | מבנה תיקיות והפרדת אחריות | הושלם |
 | 03 | React Fundamentals | קומפוננטות, Props, State ועמוד בית | הושלם |
 | 04 | TypeScript | טיפוסים ומודל לפרויקטים | הושלם |
-| 05 | CSS & UI Design | עיצוב Walnut & Eucalyptus והתאמה למסכים | ממתין |
+| 05 | CSS & UI Design | עיצוב Walnut & Eucalyptus והתאמה למסכים | המימוש הושלם; ממתין לסגירה |
 | 06 | REST API & GitHub Integration | חיבור למידע נבחר מ־GitHub | ממתין |
 | 07 | TanStack Query | טעינה, מטמון וטיפול בשגיאות | ממתין |
 | 08 | Animations & Interactivity | מעברים ותגובות לפעולות משתמש | ממתין |
@@ -98,7 +98,51 @@ Alexey החל לכתוב את `Projects` בתוך `App.tsx`. בבדיקה התג
 
 שלב 04 נסגר בהצלחה. לבקשת Alexey נוצר commit הפיתוח `f1d6267`, בוצע מיזוג ל־`main` ב־commit `2bbc471`, ואומתו עץ עבודה נקי לאחר המיזוג ומחיקת ענף הפיתוח.
 
-**הצעד הבא:** לפתוח ענף פיתוח לשלב 05 — CSS & UI Design, ולהתחיל לעצב את הפורטפוליו לפי הכיוון Walnut & Eucalyptus.
+שלב 05 החל. אומת שהענף הפעיל הוא `main` ושעץ העבודה היה נקי לפני עדכון היומן. נבדק מבנה הקומפוננטות הקיים, וטרם נוסף קובץ CSS לפרויקט.
+
+Alexey יצר את הענף `feature/css-ui-design` ואת `src/styles/global.css`. אומתו הענף הפעיל וחמשת משתני הצבע התואמים לפלטה שנבחרה. הקובץ עדיין אינו מיובא בנקודת הכניסה של האפליקציה ולכן בדיקת העיצוב בדפדפן ממתינה.
+
+Alexey ייבא את `global.css` ב־`main.tsx` והגדיר `box-sizing`, איפוס שוליים וצבעי גוף העמוד. בניית Vite עברה. בבדיקת Chrome באמצעות Playwright בכתובת `http://localhost:5173` אומתו הרקע `rgb(243, 239, 233)`, צבע הטקסט `rgb(41, 45, 50)`, שוליים בגודל `0px` ו־`border-box`. Alexey דיווח שהשינוי עדיין אינו נראה אצלו; סיבת הפער בדפדפן שלו טרם אומתה. בדיקת TypeScript הרגילה נכשלה ב־TS2882 בגלל היעדר הצהרה לייבוא CSS. הבדיקה `npx.cmd tsc --noEmit --types vite/client` עברה.
+
+Alexey דיווח שנראה כי צבע הרקע השתנה. אומת שיצר את `src/vite-env.d.ts` עם הפניה לטיפוסי `vite/client`, וכעת `npx.cmd tsc --noEmit` עובר ללא שגיאות.
+
+Alexey ייבא את DM Sans Variable ב־`main.tsx` והגדיר `font-family` ו־`line-height: 1.6` ב־`body`. בדיקות TypeScript ובניית Vite עברו. ב־Chrome אומת שהגופן נטען בפועל ושגובה השורה הוא `25.6px` עבור טקסט בסיסי בגודל `16px`.
+
+Alexey הוסיף `className="site-header"` ל־`Header` ויצר את `src/components/Header.css`, עם `display: flex`, `align-items: center`, `justify-content: space-between` ו־`padding`. בדיקות TypeScript ובניית Vite עברו. ב־Chrome אומתו פריסת Flexbox, יישור אנכי אחד של השם והניווט והמרווחים משני צדי הכותרת במסך ברוחב 1280px.
+
+Alexey הוסיף `social-links` לרשימה והגדיר Flexbox, `gap: 1.5rem` ואיפוס של רשימת ברירת המחדל. בדיקות TypeScript ובניית Vite עברו. ב־Chrome אומת ששני הקישורים באותה שורה וביניהם מרווח של `24px`, עם שוליים וריווח פנימי מאופסים.
+
+Alexey הוסיף עיצוב לקישורים באמצעות `.social-links a`, `:hover` ו־`:focus-visible`. בדיקות TypeScript ובניית Vite עברו. ב־Chrome אומתו צבע ומשקל הגופן, הסרת הקו התחתון במצב רגיל, והופעתו במעבר עכבר ובניווט באמצעות Tab. בדיקה ראשונית ברוחב 320px לא גילתה גלילה אופקית.
+
+Alexey הוסיף איפוס שוליים לכותרת ו־Media Query של `max-width: 560px` ל־Header. בדיקות TypeScript ובניית Vite עברו. ב־Chrome אומתה פריסה אופקית ברוחבי 1280 ו־561 פיקסלים ופריסה אנכית ברוחבי 560 ו־320 פיקסלים, עם מרווח 12 פיקסלים וללא גלילה אופקית.
+
+Alexey הוסיף את המחלקה `container` ל־Header ול־main והסיר את ה־padding מתוך ה־Media Query של Header. ההגדרה `.container` עדיין לא נשמרה ב־`global.css` וה־padding הראשי ב־Header עדיין מוגדר באמצעות `padding: 1rem 2rem`. בדיקות TypeScript ובניית Vite עברו, אך ב־Chrome אומת שרוחב Header ו־main עדיין 1280px במסך ברוחב 1280px, ו־main עדיין ללא ריווח פנימי.
+
+לבקשת Alexey, הושלמה הגדרת `.container` ב־`global.css` והוחלף ה־padding של Header ב־`padding-block: 1rem`. בדיקות TypeScript, בניית Vite ו־`git diff --check` עברו. ב־Chrome אומתו רוחב ומיקום זהים ל־Header ול־main בכל רוחבי המסך שנבדקו (1440, 1120, 561, 560 ו־320 פיקסלים), רוחב מרבי 1120px, ריווח אופקי של 32px במחשב ו־16px במובייל, וללא גלילה אופקית.
+
+Alexey יצר את `src/sections/Hero.css`, ייבא אותו ב־`Hero.tsx` והגדיר מחלקת `hero`, מרווחים וגודל כותרת באמצעות `clamp()`. בדיקות TypeScript ובניית Vite עברו. ב־Chrome אומתו גודל כותרת של 72px ברוחב 1440px, 48px ברוחב 800px ו־40px ברוחב 320px, ללא גלילה אופקית. אומת שכפתור Read more עדיין פותח את טקסט ההיכרות ומעדכן `aria-expanded`.
+
+Alexey עיצב את כפתור ה־Hero בצבע Eucalyptus, עם גופן יורש, פינות מעוגלות וריווח פנימי. בדיקות TypeScript ובניית Vite עברו. ב־Chrome ברוחב 320px אומתו רקע ירוק, טקסט לבן במשקל 600 ובגופן DM Sans Variable, גובה 50px ועיצוב הפינות. אומתה פתיחה וסגירה של תוכן ההיכרות עם עדכון `aria-expanded`.
+
+Alexey עטף את `projects.map` ב־`div` עם המחלקה `projects-grid` ויצר את `src/sections/Projects.css`, אך הקובץ עדיין ריק ולא מיובא. בדיקות TypeScript ובניית Vite עברו, וה־Grid עדיין לא הוחל.
+
+Alexey השלים את כללי ה־Grid ב־`Projects.css` ואת הייבוא ב־`Projects.tsx`. בדיקות TypeScript ובניית Vite עברו. ב־Chrome אומתו `display: grid` ומרווח 24px, ובבדיקת פריסה זמנית באמצעות שלושה כרטיסים בדפדפן בלבד אומתו שלוש עמודות ברוחב 1440px, שתיים ברוחב 800px ואחת ברוחב 320px, ללא גלילה אופקית.
+
+Alexey הוסיף את המחלקה `project-card` ל־`article` ויצר את `src/components/ProjectCard.css` עם רקע שקוף חלקית, מסגרת, פינות, ריווח וצל. בדיקות TypeScript ובניית Vite עברו, אך הקובץ עדיין לא מיובא ולכן העיצוב עדיין לא נטען.
+
+Alexey הוסיף את הייבוא של `ProjectCard.css`. בדיקות TypeScript ובניית Vite עברו. ב־Chrome ברוחב 320px אומתו רקע לבן בשקיפות 60%, מסגרת בצבע הפלטה, פינות בגודל 16px, ריווח פנימי של 24px וצל עדין, ללא גלילה אופקית.
+
+Alexey הוסיף כללי עיצוב לתגיות ב־`ProjectCard.css`, אך המחלקה בקוד JSX היא `technologies-list` בעוד הסלקטור ב־CSS הוא `.technology-list`. בדיקות TypeScript ובניית Vite עברו, אך ב־Chrome אומת שהרשימה עדיין מוצגת כ־`block` עם נקודות ולא כתגיות. כתובת GitHub של הכרטיס תקינה בקוד ובתצוגה.
+
+Alexey תיקן את שם המחלקה ל־`technology-list`. בדיקות TypeScript ובניית Vite עברו. ב־Chrome אומתו תגיות Java ו־Maven עם Flexbox, `flex-wrap: wrap`, מרווח 8px, רקע ופינות מעוגלות. בבדיקת תגיות נוספות זמניות בדפדפן ברוחב 320px אומתה גלישה לשתי שורות ללא גלילה אופקית.
+
+Alexey הוסיף את עיצוב הכותרת והקישורים ואת תווית הסטטוס `Completed`/`In progress` ב־JSX. בדיקות TypeScript ובניית Vite עברו. ב־Chrome אומתו סטטוס `Completed`, כותרת בגודל 20px וקישור בצבע הטקסט, ללא גלילה אופקית ברוחב 320px. עיצוב `.project-status` עדיין חסר ב־CSS, ו־`git diff --check` זיהה רווחים מיותרים בסוף שורת `</p>`.
+
+Alexey השלים את `.project-status`. הוסרו הרווחים המיותרים בקוד, ו־`git diff --check` עבר. בדיקות TypeScript ובניית Vite עברו. ב־Chrome אומתו גודל גופן 14px ומשקל 600 לסטטוס, תצוגת Hero והפרויקט, ללא גלילה אופקית ברוחבי 1440, 768, 375 ו־320 פיקסלים. אומתו כתובות GitHub ו־LinkedIn ושל כרטיס הפרויקט, ופתיחה וסגירה של תוכן ההיכרות.
+
+לבקשת Alexey, הושלם ליטוש העיצוב: `min-height: 100vh` ורקע `radial-gradient` ב־body, `backdrop-filter: blur(12px)` בכרטיס הפרויקט וריווח של 48px בתחתית התוכן. בדיקות TypeScript, בניית Vite ו־`git diff --check` עברו. בבדיקה סופית ב־Chrome ברוחבי 1440, 1280, 800, 768, 561, 560, 375 ו־320 פיקסלים אומתו הרקע, הטשטוש, המרווח התחתון, יישור ה־Header וה־main, פריסת Header מותאמת למסך וללא גלילה אופקית. אומתו גם כפתור ההיכרות, סטטוס הפרויקט וקישור GitHub, ללא שגיאות דפדפן. מימוש שלב 05 הושלם ונבדק בענף הפיתוח.
+
+**הצעד הבא:** לבצע commit בענף `feature/css-ui-design`, למזג ל־`main` ולסגור את הענף. לאחר סגירת שלב 05 נתחיל בשלב 06 — REST API & GitHub Integration.
 
 ## יומן למידה
 
@@ -113,3 +157,5 @@ Alexey החל לכתוב את `Projects` בתוך `App.tsx`. בבדיקה התג
 - שלב 03 — Alexey תרגל Components, React Fragment, Props, Destructuring, רשימות עם `map` ו־`key`, State באמצעות `useState` ותצוגה מותנית. נוצרו `Header` ו־`SocialLink`, ונוסף לחצן היכרות נגיש ל־`Hero`. בדיקות הטיפוסים והבנייה עברו, ובדיקת התצוגה דווחה על ידי Alexey. אומתו המיזוג ומחיקת ענף הפיתוח. אין שאלות פתוחות.
 
 - שלב 04 — Alexey תרגל Type Inference, הגדרת טיפוסים מפורשת, `type` ו־`interface`, ייבוא טיפוסים, מערכים מטופסים, Union Types, שדות אופציונליים ו־Type Narrowing. נוצרו טיפוס משותף לקישורים, מודל `Project`, קובץ נתונים, `ProjectCard` ואזור `Projects`. בדיקות הטיפוסים, הבנייה והתצוגה בדפדפן עברו. אומתו המיזוג ומחיקת ענף הפיתוח. אין שאלות פתוחות.
+
+- שלב 05 — Alexey תרגל CSS Custom Properties, ייבוא CSS ב־Vite, טיפוגרפיה, Flexbox, פסאודו־מחלקות, Media Queries, מחלקות לשימוש חוזר, `clamp()`, CSS Grid, `flex-wrap`, שקיפות, צל ו־Frosted Glass. הושלמו עיצוב גלובלי, Header, Hero, Projects ו־ProjectCard בהתאם לפלטת Walnut & Eucalyptus. בדיקות TypeScript, בניית Vite ותצוגת הדפדפן במחשב ובמובייל עברו. ממתין commit ומיזוג ל־`main`.
