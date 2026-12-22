@@ -1,6 +1,6 @@
 # Portfolio — מעקב למידה ופיתוח
 
-**שלב נוכחי:** 05 — CSS & UI Design
+**שלב נוכחי:** 06 — REST API & GitHub Integration
 
 ## תוכנית הלמידה
 
@@ -10,7 +10,7 @@
 | 02 | Project Architecture | מבנה תיקיות והפרדת אחריות | הושלם |
 | 03 | React Fundamentals | קומפוננטות, Props, State ועמוד בית | הושלם |
 | 04 | TypeScript | טיפוסים ומודל לפרויקטים | הושלם |
-| 05 | CSS & UI Design | עיצוב Walnut & Eucalyptus והתאמה למסכים | המימוש הושלם; ממתין לסגירה |
+| 05 | CSS & UI Design | עיצוב Walnut & Eucalyptus והתאמה למסכים | הושלם |
 | 06 | REST API & GitHub Integration | חיבור למידע נבחר מ־GitHub | ממתין |
 | 07 | TanStack Query | טעינה, מטמון וטיפול בשגיאות | ממתין |
 | 08 | Animations & Interactivity | מעברים ותגובות לפעולות משתמש | ממתין |
@@ -142,7 +142,9 @@ Alexey השלים את `.project-status`. הוסרו הרווחים המיותר
 
 לבקשת Alexey, הושלם ליטוש העיצוב: `min-height: 100vh` ורקע `radial-gradient` ב־body, `backdrop-filter: blur(12px)` בכרטיס הפרויקט וריווח של 48px בתחתית התוכן. בדיקות TypeScript, בניית Vite ו־`git diff --check` עברו. בבדיקה סופית ב־Chrome ברוחבי 1440, 1280, 800, 768, 561, 560, 375 ו־320 פיקסלים אומתו הרקע, הטשטוש, המרווח התחתון, יישור ה־Header וה־main, פריסת Header מותאמת למסך וללא גלילה אופקית. אומתו גם כפתור ההיכרות, סטטוס הפרויקט וקישור GitHub, ללא שגיאות דפדפן. מימוש שלב 05 הושלם ונבדק בענף הפיתוח.
 
-**הצעד הבא:** לבצע commit בענף `feature/css-ui-design`, למזג ל־`main` ולסגור את הענף. לאחר סגירת שלב 05 נתחיל בשלב 06 — REST API & GitHub Integration.
+שלב 05 נסגר בהצלחה. לבקשת Alexey נוצר commit הפיתוח `368e97c`, בוצע מיזוג מפורש ל־`main` ב־commit `93a8d95`, וענף הפיתוח `feature/css-ui-design` נמחק לאחר שאומת שהוא מוזג. עץ העבודה היה נקי לאחר המיזוג והמחיקה. בדיקות TypeScript ובניית Vite עברו שוב ב־`main`. אין שאלות פתוחות במימוש שלב 05.
+
+**הצעד הבא:** לפתוח ענף פיתוח לשלב 06 — REST API & GitHub Integration, ללמוד כיצד לקרוא מידע מ־GitHub באמצעות HTTP ולשלב מידע נבחר בפורטפוליו.
 
 ## יומן למידה
 
@@ -158,4 +160,4 @@ Alexey השלים את `.project-status`. הוסרו הרווחים המיותר
 
 - שלב 04 — Alexey תרגל Type Inference, הגדרת טיפוסים מפורשת, `type` ו־`interface`, ייבוא טיפוסים, מערכים מטופסים, Union Types, שדות אופציונליים ו־Type Narrowing. נוצרו טיפוס משותף לקישורים, מודל `Project`, קובץ נתונים, `ProjectCard` ואזור `Projects`. בדיקות הטיפוסים, הבנייה והתצוגה בדפדפן עברו. אומתו המיזוג ומחיקת ענף הפיתוח. אין שאלות פתוחות.
 
-- שלב 05 — Alexey תרגל CSS Custom Properties, ייבוא CSS ב־Vite, טיפוגרפיה, Flexbox, פסאודו־מחלקות, Media Queries, מחלקות לשימוש חוזר, `clamp()`, CSS Grid, `flex-wrap`, שקיפות, צל ו־Frosted Glass. הושלמו עיצוב גלובלי, Header, Hero, Projects ו־ProjectCard בהתאם לפלטת Walnut & Eucalyptus. בדיקות TypeScript, בניית Vite ותצוגת הדפדפן במחשב ובמובייל עברו. ממתין commit ומיזוג ל־`main`.
+- שלב 05 — Alexey תרגל CSS Custom Properties, ייבוא CSS ב־Vite, טיפוגרפיה, Flexbox, פסאודו־מחלקות, Media Queries, מחלקות לשימוש חוזר, `clamp()`, CSS Grid, `flex-wrap`, שקיפות, צל ו־Frosted Glass. הושלמו עיצוב גלובלי, Header, Hero, Projects ו־ProjectCard בהתאם לפלטת Walnut & Eucalyptus. בדיקות TypeScript, בניית Vite ותצוגת הדפדפן במחשב ובמובייל עברו. אומתו ה־commit, המיזוג ל־`main` ומחיקת ענף הפיתוח. אין שאלות פתוחות.
