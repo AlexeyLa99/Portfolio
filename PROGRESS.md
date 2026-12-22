@@ -1,12 +1,12 @@
 # Portfolio — מעקב למידה ופיתוח
 
-**שלב נוכחי:** 01 — Environment Setup
+**שלב נוכחי:** 02 — Project Architecture
 
 ## תוכנית הלמידה
 
 | שלב | נושא | תוצר | מצב |
 |---|---|---|---|
-| 01 | Environment Setup | סביבת React + TypeScript מקומית עובדת | בתהליך |
+| 01 | Environment Setup | סביבת React + TypeScript מקומית עובדת | הושלם |
 | 02 | Project Architecture | מבנה תיקיות והפרדת אחריות | ממתין |
 | 03 | React Fundamentals | קומפוננטות, Props, State ועמוד בית | ממתין |
 | 04 | TypeScript | טיפוסים ומודל לפרויקטים | ממתין |
@@ -26,13 +26,13 @@
 - [x] Vite, React, React DOM, TypeScript וטיפוסי React הותקנו.
 - [x] התוסף @vitejs/plugin-react הותקן.
 - [x] תיקיית הפרויקט נפתחה ב־Cursor.
-- [ ] להבין את Node.js, npm ואת ההבדל בין dependencies ל־devDependencies.
-- [ ] להבין את package.json, package-lock.json, node_modules ו־.gitignore.
-- [ ] להגדיר Vite ו־TypeScript.
-- [ ] ליצור אפליקציית React ראשונה ולעבור יחד על כל קובץ.
-- [ ] להריץ את סביבת הפיתוח ולוודא שהאפליקציה עובדת.
-- [ ] לבצע build ובדיקת טיפוסים.
-- [ ] ליצור Git commit ראשון.
+- [x] להבין את Node.js, npm ואת ההבדל בין dependencies ל־devDependencies.
+- [x] להבין את package.json, package-lock.json, node_modules ו־.gitignore.
+- [x] להגדיר Vite ו־TypeScript.
+- [x] ליצור אפליקציית React ראשונה ולעבור יחד על כל קובץ.
+- [x] להריץ את סביבת הפיתוח ולוודא שהאפליקציה עובדת.
+- [x] לבצע build ובדיקת טיפוסים.
+- [x] ליצור Git commit ראשון.
 
 ## החלטות שכבר התקבלו
 
@@ -44,12 +44,14 @@
 
 ## מצב נוכחי והצעד הבא
 
-התקנת החבילות אומתה באמצעות `npm list --depth=0`. קיימים `package.json`, `package-lock.json` ו־`.gitignore`. טרם נוצרו קובצי האפליקציה או ה־commit הראשון.
+שלב 01 הושלם. האפליקציה הראשונית מציגה תוכן React באמצעות `index.html` ו־`src/main.tsx`. הוגדרו `vite.config.ts` ו־`tsconfig.json`, ו־Vite הועבר ל־devDependencies. בדיקות הפיתוח, הטיפוסים, הבנייה והתצוגה המקומית של גרסת ההפצה עברו לפי דיווח של Alexey. נוצר commit ראשון, ומיד לאחריו Git דיווח על עץ עבודה נקי.
 
-**בשיחה הבאה:** לפתוח את הנושא `01 | Environment Setup`, להבין את קובצי סביבת הפיתוח וליצור יחד את האפליקציה הראשונה.
+**בשיחה הבאה:** לפתוח את הנושא `02 | Project Architecture`, להבין את הפרדת האחריות בין תיקיות וקבצים ולבנות יחד את מבנה האפליקציה.
 
 ## יומן למידה
 
 יש לעדכן בסיום כל שלב או שיחה מה נלמד, מה שונה, מה נבדק ומה נשאר פתוח.
 
 - תכנון ראשוני — נבחר עיצוב Walnut & Eucalyptus והוגדרו נושאי הלמידה. הותקנו חבילות ההקמה ונפתחה התיקייה ב־Cursor.
+
+- שלב 01 — Alexey יצר והגדיר בעצמו את האפליקציה הראשונה תוך למידה של Node.js, npm, תלויות, JSX, קובצי תצורה ו־Git. אומתו npm run dev, npx tsc --noEmit, npm run build, npm run preview וה־commit הראשון. אין שאלות פתוחות בשלב ההקמה.
