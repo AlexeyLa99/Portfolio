@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 01 | Environment Setup | סביבת React + TypeScript מקומית עובדת | הושלם |
 | 02 | Project Architecture | מבנה תיקיות והפרדת אחריות | הושלם |
-| 03 | React Fundamentals | קומפוננטות, Props, State ועמוד בית | ממתין |
+| 03 | React Fundamentals | קומפוננטות, Props, State ועמוד בית | בתהליך |
 | 04 | TypeScript | טיפוסים ומודל לפרויקטים | ממתין |
 | 05 | CSS & UI Design | עיצוב Walnut & Eucalyptus והתאמה למסכים | ממתין |
 | 06 | REST API & GitHub Integration | חיבור למידע נבחר מ־GitHub | ממתין |
@@ -56,7 +56,19 @@ Alexey יצר את `src/sections/Hero.tsx`. כעת `main.tsx` מאתחל את Re
 
 שלב 02 נסגר בהצלחה: אומת commit הפיתוח `5889fa4`, מיזוג מפורש ל־`main` ב־commit `4353880`, מחיקת ענף הפיתוח ועץ עבודה נקי מיד לאחר המיזוג. Alexey תרגל גם אישור הודעת המיזוג ב־Vim.
 
-**הצעד הבא:** לפתוח ענף לשלב `03 | React Fundamentals` וללמוד קומפוננטות, Props ו־State תוך פיתוח עמוד הבית.
+שלב 03 החל. Alexey תיעד את סיום שלב 02 ב־commit `659c09c` ויצר את הענף `feature/react-fundamentals`. אומת שהענף פעיל ושעץ העבודה היה נקי.
+
+Alexey יצר את `src/components/Header.tsx`, הרכיב אותו ב־`App.tsx` באמצעות React Fragment ותרגל החזרת JSX מתוך פונקציית קומפוננטה. כתובות GitHub ו־LinkedIn אומתו בקוד לאחר תיקון הכתובת. בדיקת הטיפוסים והבנייה עברו. Alexey דיווח שסיים גם את תיקון הכתובת ובדיקת העמוד.
+
+Alexey יצר את `SocialLink.tsx` עם `SocialLinkProps`, תרגל Destructuring וערכים דינמיים ב־JSX, והחליף את שני הקישורים ב־`Header` במופעים של הקומפוננטה. שני המופעים מעבירים מאפייני `label` ו־`href` מתאימים. בדיקת TypeScript והבנייה עברו.
+
+Alexey המיר את הקישורים למערך `socialLinks` והשתמש ב־`map` עם `key={link.href}` להצגת `SocialLink` באופן דינמי. פריטי ה־`li` נעטפו ב־`ul` עבור HTML סמנטי תקין. בדיקת הטיפוסים והבנייה עברו.
+
+Alexey הוסיף ל־`Hero` את `useState`, לחצן עם עדכון המבוסס על הערך הקודם, תצוגה מותנית של פסקת היכרות ותווית לחצן משתנה. בדיקות TypeScript והבנייה עברו, ו־Alexey דיווח על סיום המימוש ובדיקת הלחצן בדפדפן.
+
+Alexey הוסיף `aria-expanded={showAbout}` ללחצן כדי לחשוף את מצב התוכן לטכנולוגיות מסייעות. בדיקת הטיפוסים ובניית הפרויקט עברו שוב.
+
+**הצעד הבא:** לסגור את שלב 03 באמצעות commit ומיזוג ל־`main`, ואז להתחיל את שלב 04 — TypeScript ומודל נתוני הפרויקטים.
 
 ## יומן למידה
 

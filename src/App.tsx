@@ -1,9 +1,13 @@
 import Hero from './sections/Hero';
+import Header from './components/Header';
 
 export default function App() {
     return (
-        <main>
-            <Hero />
-        </main>
+        <>
+            <Header />
+            <main>
+                <Hero />
+            </main>
+        </>
     );
 }
