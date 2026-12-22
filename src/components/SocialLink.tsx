@@ -1,8 +1,5 @@
-type SocialLinkProps = {
-    label: string;
-    href: string;
-};
+import type { SocialLinkData } from '../types/socialLink';
 
-export default function SocialLink({ label, href }: SocialLinkProps) {
+export default function SocialLink({ label, href }: SocialLinkData) {
     return <a href={href}>{label}</a>;
 }

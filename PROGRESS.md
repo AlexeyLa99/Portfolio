@@ -1,6 +1,6 @@
 # Portfolio — מעקב למידה ופיתוח
 
-**שלב נוכחי:** 04 — TypeScript
+**שלב נוכחי:** 05 — CSS & UI Design
 
 ## תוכנית הלמידה
 
@@ -9,7 +9,7 @@
 | 01 | Environment Setup | סביבת React + TypeScript מקומית עובדת | הושלם |
 | 02 | Project Architecture | מבנה תיקיות והפרדת אחריות | הושלם |
 | 03 | React Fundamentals | קומפוננטות, Props, State ועמוד בית | הושלם |
-| 04 | TypeScript | טיפוסים ומודל לפרויקטים | ממתין |
+| 04 | TypeScript | טיפוסים ומודל לפרויקטים | הושלם |
 | 05 | CSS & UI Design | עיצוב Walnut & Eucalyptus והתאמה למסכים | ממתין |
 | 06 | REST API & GitHub Integration | חיבור למידע נבחר מ־GitHub | ממתין |
 | 07 | TanStack Query | טעינה, מטמון וטיפול בשגיאות | ממתין |
@@ -70,7 +70,33 @@ Alexey הוסיף `aria-expanded={showAbout}` ללחצן כדי לחשוף את 
 
 שלב 03 נסגר בהצלחה: אומת commit הפיתוח `8b64baf`, מיזוג ל־`main` ב־commit `cedcd08`, מחיקת ענף הפיתוח ועץ עבודה נקי מיד לאחר המיזוג. אין שאלות פתוחות בשלב זה.
 
-**הצעד הבא:** לפתוח ענף פיתוח לשלב 04 — TypeScript, להעמיק בטיפוסים ולבנות מודל נתונים לפרויקטים.
+שלב 04 החל. Alexey תיעד את סיום שלב 03 ב־commit `9dea526` ויצר את הענף `feature/typescript`. אומת שהענף פעיל, מבוסס על `main` ושעץ העבודה היה נקי בתחילת השלב.
+
+Alexey תרגל Type Inference במערך `socialLinks`, זיהה מדוע מספר אינו מתאים לשדה `href` מסוג `string`, ויצר את הטיפוס המיוצא `SocialLinkData` בקובץ `src/types/socialLink.ts`. אומת שקובץ הטיפוס קיים וששורת הניסוי הוסרה. בדיקת TypeScript עברה.
+
+Alexey הוסיף טיפוס מפורש `SocialLinkData[]` למערך ב־`Header`. בדיקות TypeScript והבנייה עברו. שימוש בטיפוס המשותף בקומפוננטת `SocialLink` עדיין ממתין.
+
+Alexey החליף את `SocialLinkProps` ב־`SocialLinkData` באמצעות `import type` בקומפוננטת `SocialLink`. שני הרכיבים משתמשים כעת בטיפוס משותף. בדיקות TypeScript והבנייה עברו. ב־`Header` הייבוא הרגיל עדיין תקין, וניתן להבהיר אותו באמצעות `import type`.
+
+Alexey יצר את `src/types/project.ts` עם `interface Project`, כולל מזהה, כותרת, תיאור, מערך טכנולוגיות וקישור GitHub. הוסבר ההבדל הבסיסי בין `type` ל־`interface`. בדיקת TypeScript עברה.
+
+Alexey הוסיף `ProjectStatus` כ־Union Type עם הערכים `completed` ו־`in-progress`, את השדה `status` ואת `demoUrl` האופציונלי. בדיקת TypeScript עברה. אותר מאגר `web-crawler-java` ציבורי ב־GitHub ונבדק ה־README שלו כדוגמה ראשונה לנתונים אמיתיים.
+
+Alexey יצר את `src/data/projects.ts` עם מערך `Project[]` ובו פרויקט Web Crawler, כולל טכנולוגיות, קישור ציבורי ומצב `completed`. השדה האופציונלי `demoUrl` הושמט. בדיקת TypeScript עברה.
+
+Alexey יצר את `ProjectCard` עם prop מסוג `Project` בתוך `ProjectCardProps`, להצגת הכותרת, התיאור וקישור GitHub. בדיקת TypeScript עברה.
+
+Alexey הוסיף את רשימת הטכנולוגיות באמצעות `map`, את מצב הפרויקט וקישור Demo. בדיקת TypeScript עברה. קישור Demo עדיין צריך תנאי להצגתו רק כאשר `demoUrl` קיים.
+
+Alexey הוסיף תצוגה מותנית באמצעות `project.demoUrl && ...`, כדי להציג קישור Demo כשקיימת כתובת. הוסבר Type Narrowing ובדיקת TypeScript עברה.
+
+Alexey החל לכתוב את `Projects` בתוך `App.tsx`. בבדיקה התגלה שהקומפוננטה טרם הועברה לקובץ נפרד ושחסרה סגירת הפונקציה. בדיקות TypeScript והבנייה נכשלו כרגע בשגיאת תחביר.
+
+לבקשת Alexey, הקומפוננטה `Projects` הועברה ל־`src/sections/Projects.tsx`, הייבואים תוקנו ו־`App` מציג אותה מתחת ל־`Hero`. אומתו בדיקת TypeScript, בניית Vite ו־`git diff --check` בהצלחה.
+
+הוסרו ייבואים מיותרים מ־`App`. אומת בדפדפן Chrome באמצעות Playwright שכרטיס Web Crawler מוצג עם קישור GitHub הנכון, הטכנולוגיות Java ו־Maven והמצב `completed`, ושקישור Demo אינו מוצג בהיעדר `demoUrl`. בדיקות TypeScript והבנייה עברו. אין שאלות פתוחות במימוש של שלב 04.
+
+**הצעד הבא:** לסיים את המיזוג ל־`main` ולהתחיל את שלב 05 — CSS & UI Design.
 
 ## יומן למידה
 
@@ -83,3 +109,5 @@ Alexey הוסיף `aria-expanded={showAbout}` ללחצן כדי לחשוף את 
 - שלב 02 — הוחלט לעבוד בשיטת Feature Branch Workflow. אומתו יצירת ענף פיתוח והבסיס המשותף עם `main`. הופרדו `main.tsx`, `App.tsx` ו־`sections/Hero.tsx`. נלמד המבנה המתוכנן של התיקיות; בדיקות הטיפוסים והבנייה עברו. אומתו ה־commit, המיזוג ל־`main` ומחיקת ענף הפיתוח. אין שאלות פתוחות.
 
 - שלב 03 — Alexey תרגל Components, React Fragment, Props, Destructuring, רשימות עם `map` ו־`key`, State באמצעות `useState` ותצוגה מותנית. נוצרו `Header` ו־`SocialLink`, ונוסף לחצן היכרות נגיש ל־`Hero`. בדיקות הטיפוסים והבנייה עברו, ובדיקת התצוגה דווחה על ידי Alexey. אומתו המיזוג ומחיקת ענף הפיתוח. אין שאלות פתוחות.
+
+- שלב 04 — Alexey תרגל Type Inference, הגדרת טיפוסים מפורשת, `type` ו־`interface`, ייבוא טיפוסים, מערכים מטופסים, Union Types, שדות אופציונליים ו־Type Narrowing. נוצרו טיפוס משותף לקישורים, מודל `Project`, קובץ נתונים, `ProjectCard` ואזור `Projects`. בדיקות הטיפוסים, הבנייה והתצוגה בדפדפן עברו. אין שאלות פתוחות במימוש.

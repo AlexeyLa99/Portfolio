@@ -1,4 +1,5 @@
 import Hero from './sections/Hero';
+import Projects from './sections/Projects';
 import Header from './components/Header';
 
 export default function App() {
@@ -7,6 +8,7 @@ export default function App() {
             <Header />
             <main>
                 <Hero />
+                <Projects />
             </main>
         </>
     );
