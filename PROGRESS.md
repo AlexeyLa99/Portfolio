@@ -1,6 +1,6 @@
 # Portfolio — מעקב למידה ופיתוח
 
-**שלב נוכחי:** 06 — REST API & GitHub Integration
+**שלב נוכחי:** 07 — TanStack Query
 
 ## תוכנית הלמידה
 
@@ -11,7 +11,7 @@
 | 03 | React Fundamentals | קומפוננטות, Props, State ועמוד בית | הושלם |
 | 04 | TypeScript | טיפוסים ומודל לפרויקטים | הושלם |
 | 05 | CSS & UI Design | עיצוב Walnut & Eucalyptus והתאמה למסכים | הושלם |
-| 06 | REST API & GitHub Integration | חיבור למידע נבחר מ־GitHub | ממתין |
+| 06 | REST API & GitHub Integration | חיבור למידע נבחר מ־GitHub | הושלם |
 | 07 | TanStack Query | טעינה, מטמון וטיפול בשגיאות | ממתין |
 | 08 | Animations & Interactivity | מעברים ותגובות לפעולות משתמש | ממתין |
 | 09 | Three.js | קובייה תלת־ממדית אינטראקטיבית | ממתין |
@@ -144,7 +144,39 @@ Alexey השלים את `.project-status`. הוסרו הרווחים המיותר
 
 שלב 05 נסגר בהצלחה. לבקשת Alexey נוצר commit הפיתוח `368e97c`, בוצע מיזוג מפורש ל־`main` ב־commit `93a8d95`, וענף הפיתוח `feature/css-ui-design` נמחק לאחר שאומת שהוא מוזג. עץ העבודה היה נקי לאחר המיזוג והמחיקה. בדיקות TypeScript ובניית Vite עברו שוב ב־`main`. אין שאלות פתוחות במימוש שלב 05.
 
-**הצעד הבא:** לפתוח ענף פיתוח לשלב 06 — REST API & GitHub Integration, ללמוד כיצד לקרוא מידע מ־GitHub באמצעות HTTP ולשלב מידע נבחר בפורטפוליו.
+## שלב 06 — REST API & GitHub Integration
+
+נפתח הענף `feature/github-integration` מ־`main`. אומתה בקשת GET ל־`https://api.github.com/repos/AlexeyLa99/web-crawler-java` באמצעות PowerShell. בתגובה התקבלו שם המאגר המלא, שפת Java ואפס כוכבים. טרם שונה קוד האתר.
+
+Alexey תרגל בדפדפן בקשת GET באמצעות `fetch` ו־`await`. לאחר שגיאת `ReferenceError` הוא הריץ את הפקודות יחד בבלוק אחד ואימת בקונסול את קוד התגובה `200`. הוא קרא את גוף התגובה באמצעות `response.json()` וקיבל `Java` בשדה `repository.language`.
+
+Alexey כתב את `fetchRepository` ב־`src/api/github.ts` עם בדיקת `response.ok` וזריקת שגיאה הכוללת את קוד התגובה. בדיקת TypeScript עברה. בקובץ הצהרות זמני אומת שטיפוס ההחזרה המוסק הוא `Promise<any>`. הפונקציה טרם נבדקה בזמן ריצה.
+
+Alexey הגדיר את `GitHubRepository` עם `language: string | null` ואת טיפוס ההחזרה `Promise<GitHubRepository>`. בדיקת TypeScript עברה. בהרצה ישירה ב־Node מול GitHub התקבל `Java` עבור `web-crawler-java` ו־`GitHub request failed: 404` עבור מאגר חסר.
+
+Alexey בחר להציג את כל המאגרים הציבוריים של `AlexeyLa99` ולשמור את הרשימה כחלק מהאתר המפורסם. בסנכרון מוצלח נחליף את הרשימה כולה כדי להסיר מאגרים שהפכו לפרטיים. בכשל נשמור את הגרסה הקודמת. בבדיקת GET לרשימת המאגרים התקבלו שבעה מאגרים, שניים עם שפה ריקה. טרם מומש סנכרון.
+
+Alexey תרגל בדפדפן קריאת מערך מאגרים באמצעות `fetch`, בחירת השדות `name`, `language` ו־`html_url` באמצעות `map` והצגתם ב־`console.table`. אומתו שבע שורות וערכי `null` בשדה השפה עבור `AlexeyLa99` ו־`cafe_finder`.
+
+Alexey בדק בדפדפן את כותרת `Link` עם `per_page=3`. בעמוד הראשון הופיעו `rel="next"` לעמוד 2 ו־`rel="last"` לעמוד 3. בעמוד האחרון זיהה את `rel="first"`.
+
+Alexey כתב את `getNextPageUrl` ב־`src/api/github.ts`. בדיקת TypeScript עברה. בשלוש בדיקות זמניות אומתו חילוץ כתובת עמוד 2 מכותרת עם `next` ו־`last`, והחזרת `null` עבור כותרת חסרה ועבור כותרת עם `first` ו־`prev` בלבד.
+
+Alexey הרחיב את `GitHubRepository` עם `name` ו־`html_url` וכתב את `fetchUserRepositories`. בדיקת TypeScript עברה. בהרצה מול GitHub עם `perPage=3` בוצעו שלוש בקשות והתקבלו שבעה מאגרים ללא כפילויות. הכתובות והסדר תאמו לתוצאה עם ברירת המחדל.
+
+הוחלט להשתמש בתיאור מ־GitHub כשהוא קיים ולהציג סטטוס רק אם הוגדר ידנית. אומת ש־Node.js בגרסה 24.12.0 זמין להרצת סקריפט הייצוא.
+
+Alexey יצר את `scripts/sync-repositories.mjs`. Codex הוסיף את `description: string | null` לטיפוס המאגר והריץ את הסקריפט. אומתו שבע רשומות עם ארבעת השדות ב־`src/data/repositories.json`. לכל המאגרים חסר תיאור ולשניים חסרה שפה. בדיקת TypeScript עברה.
+
+בבדיקת הכרטיס בקבצים השמורים השדות `description` ו־`status` עדיין חובה. רינדור זמני ללא שני השדות הציג פסקה ריקה ו־`In progress`. עם הנתונים המלאים הוצגו התיאור ו־`Completed`.
+
+Alexey הפך את `description` ו־`status` לאופציונליים ב־`Project`. Codex הוסיף תצוגה מותנית ב־`ProjectCard`. רינדור חוזר אישר שהכרטיס ללא השדות אינו מכיל פסקאות, והכרטיס המלא מציג את התיאור ואת `Completed`. בדיקות TypeScript ו־`git diff --check` עברו.
+
+Alexey חיבר את `src/data/projects.ts` ל־`repositories.json` באמצעות `map` ו־`Record<string, Partial<Project>>`. בדיקות TypeScript, בניית Vite ו־`git diff --check` עברו. ב־Chrome מול גרסת הבנייה אומתו שבעה כרטיסים וכתובות GitHub התואמות לקובץ, תגיות השפה והיעדר תגיות בשני המאגרים ללא שפה. הכרטיס של `web-crawler-java` הציג את הכותרת והתיאור הידניים, Java, Maven ו־Completed. לא נמצאה גלילה אופקית בעמוד או בכרטיסים ברוחבי 1440, 375 ו־320 פיקסלים.
+
+בבדיקה עם תגובות דמה בעותק זמני, מאגר חדש הגדיל את הרשימה לשמונה. הסרת `web-crawler-java` מרשימת המאגרים הציבוריים השאירה שישה פרויקטים, למרות הפרטים הידניים. שגיאת HTTP 503 בעמוד השני עצרה את הסנכרון והקובץ הקודם נשמר בשלמותו. שלב 06 הושלם.
+
+**הצעד הבא** הוא לבחון בשלב 07 היכן TanStack Query מתאים למידע שנטען בזמן הריצה. סנכרון המאגרים מתבצע ידנית באמצעות `node scripts/sync-repositories.mjs` לפני הבנייה. תזמון אוטומטי נשאר לשלב הפרסום.
 
 ## יומן למידה
 
@@ -161,3 +193,5 @@ Alexey השלים את `.project-status`. הוסרו הרווחים המיותר
 - שלב 04 — Alexey תרגל Type Inference, הגדרת טיפוסים מפורשת, `type` ו־`interface`, ייבוא טיפוסים, מערכים מטופסים, Union Types, שדות אופציונליים ו־Type Narrowing. נוצרו טיפוס משותף לקישורים, מודל `Project`, קובץ נתונים, `ProjectCard` ואזור `Projects`. בדיקות הטיפוסים, הבנייה והתצוגה בדפדפן עברו. אומתו המיזוג ומחיקת ענף הפיתוח. אין שאלות פתוחות.
 
 - שלב 05 — Alexey תרגל CSS Custom Properties, ייבוא CSS ב־Vite, טיפוגרפיה, Flexbox, פסאודו־מחלקות, Media Queries, מחלקות לשימוש חוזר, `clamp()`, CSS Grid, `flex-wrap`, שקיפות, צל ו־Frosted Glass. הושלמו עיצוב גלובלי, Header, Hero, Projects ו־ProjectCard בהתאם לפלטת Walnut & Eucalyptus. בדיקות TypeScript, בניית Vite ותצוגת הדפדפן במחשב ובמובייל עברו. אומתו ה־commit, המיזוג ל־`main` ומחיקת ענף הפיתוח. אין שאלות פתוחות.
+
+- שלב 06 — Alexey תרגל REST API, fetch, async/await, בדיקת תגובות, JSON, טיפוסים, חלוקה לעמודים ומיפוי מאגרים לכרטיסי פרויקט. מימוש הסנכרון הידני נבדק מול GitHub, ב־Chrome ובשלושה תרחישי דמה. נותר לתזמן את הסנכרון בשלב הפרסום.

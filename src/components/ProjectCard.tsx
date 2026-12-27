@@ -9,7 +9,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     return (
         <article className="project-card">
             <h3>{project.title}</h3>
-            <p>{project.description}</p>
+            {project.description && <p>{project.description}</p>}
             <a href={project.githubUrl}>GitHub</a>
             {project.demoUrl && (
                 <a href={project.demoUrl}>Demo</a>
@@ -19,9 +19,11 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                     <li key={technology}>{technology}</li>
                 ))}
             </ul>
-            <p className="project-status">
-                {project.status === 'completed' ? 'Completed' : 'In progress'}
-            </p>
+            {project.status && (
+                <p className="project-status">
+                    {project.status === 'completed' ? 'Completed' : 'In progress'}
+                </p>
+            )}
         </article>
     );
 }
