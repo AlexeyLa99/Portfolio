@@ -1,17 +1,5 @@
 [
   {
-    "name": "AlexeyLa99",
-    "description": null,
-    "language": null,
-    "html_url": "https://github.com/AlexeyLa99/AlexeyLa99"
-  },
-  {
-    "name": "cafe_finder",
-    "description": null,
-    "language": null,
-    "html_url": "https://github.com/AlexeyLa99/cafe_finder"
-  },
-  {
     "name": "heart-disease-screening-ml",
     "description": null,
     "language": "Python",
@@ -32,7 +20,7 @@
   {
     "name": "Portfolio",
     "description": "Personal portfolio built with React, TypeScript and Vite.",
-    "language": null,
+    "language": "TypeScript",
     "html_url": "https://github.com/AlexeyLa99/Portfolio"
   },
   {

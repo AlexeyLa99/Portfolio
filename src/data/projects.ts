@@ -33,7 +33,6 @@ const projectDetails: Record<string, Partial<Project>> = {
     },
 };
 
-const hiddenRepositories = new Set(['AlexeyLa99', 'cafe_finder']);
 const featuredProjects = ['Portfolio', 'web-crawler-java', 'london-smart-meters'];
 
 function projectRank(id: string) {
@@ -42,7 +41,6 @@ function projectRank(id: string) {
 }
 
 export const projects: Project[] = repositories
-    .filter((repository) => !hiddenRepositories.has(repository.name))
     .map((repository) => {
         const details = projectDetails[repository.name];
         const title = repository.name.replace(/[-_]+/g, ' ').trim();
@@ -50,7 +48,7 @@ export const projects: Project[] = repositories
         return {
             id: repository.name,
             title: details?.title ?? title,
-            description: details?.description ?? repository.description ?? undefined,
+            description: repository.description?.trim() || details?.description,
             technologies: details?.technologies ?? (repository.language ? [repository.language] : []),
             githubUrl: repository.html_url,
             status: details?.status,
