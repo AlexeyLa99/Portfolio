@@ -3,6 +3,7 @@ interface GitHubRepository {
     description: string | null;
     language: string | null;
     html_url: string;
+    stargazers_count: number;
 }
 
 

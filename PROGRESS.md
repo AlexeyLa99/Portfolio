@@ -1,6 +1,6 @@
 # Portfolio — מעקב למידה ופיתוח
 
-**שלב נוכחי:** 07 — TanStack Query
+**השלב הבא:** 08 — Animations & Interactivity
 
 ## תוכנית הלמידה
 
@@ -12,7 +12,7 @@
 | 04 | TypeScript | טיפוסים ומודל לפרויקטים | הושלם |
 | 05 | CSS & UI Design | עיצוב Walnut & Eucalyptus והתאמה למסכים | הושלם |
 | 06 | REST API & GitHub Integration | חיבור למידע נבחר מ־GitHub | הושלם |
-| 07 | TanStack Query | טעינה, מטמון וטיפול בשגיאות | ממתין |
+| 07 | TanStack Query | טעינה, מטמון וטיפול בשגיאות | הושלם |
 | 08 | Animations & Interactivity | מעברים ותגובות לפעולות משתמש | ממתין |
 | 09 | Three.js | קובייה תלת־ממדית אינטראקטיבית | ממתין |
 | 10 | Testing | בדיקות רכיבים ותהליכי משתמש | ממתין |
@@ -178,6 +178,22 @@ Alexey חיבר את `src/data/projects.ts` ל־`repositories.json` באמצעו
 
 **הצעד הבא** הוא לבחון בשלב 07 היכן TanStack Query מתאים למידע שנטען בזמן הריצה. סנכרון המאגרים מתבצע ידנית באמצעות `node scripts/sync-repositories.mjs` לפני הבנייה. תזמון אוטומטי נשאר לשלב הפרסום.
 
+## שלב 07 — TanStack Query
+
+Alexey הוסיף את `stargazers_count: number` לטיפוס `GitHubRepository`. בדיקת TypeScript עברה. בהרצה של `fetchRepository` מול GitHub התקבל הערך המספרי 0 עבור `web-crawler-java`. בחרנו לתרגל טעינה בזמן הריצה בעזרת מספר הכוכבים. הצעד הבא הוא התקנת `@tanstack/react-query` וחיבור המטמון לאפליקציה.
+
+Alexey התקין את `@tanstack/react-query` בגרסה 5.109.0. אומתו ההתקנה והרישום ב־`package.json` וב־`package-lock.json`. בדיקת TypeScript עברה. הצעד הבא הוא יצירת `QueryClient` ועטיפת `App` ב־`QueryClientProvider` ב־`src/main.tsx`.
+
+Alexey יצר מופע משותף של `QueryClient` ועטף את `App` ב־`QueryClientProvider` ב־`src/main.tsx`. Codex הסיר קריאת `root.render` כפולה שעקפה את העטיפה. אומתה קריאה אחת ובדיקות TypeScript ובניית Vite עברו. הצעד הבא הוא טעינת הכוכבים באמצעות `useQuery` בכרטיס הפרויקט. התצוגה והמטמון טרם נבדקו בדפדפן.
+
+לבקשת Alexey, Codex חיבר את `ProjectCard` ל־`useQuery` עם מפתח לפי בעל המאגר ושמו והוסיף את מצבי התצוגה אחרי קישור GitHub. בדיקות TypeScript, בניית Vite ו־`git diff --check` עברו. ב־Chrome עם תגובות דמה הופיעה טעינה בשבעה כרטיסים, `Stars: 0` בכרטיס אחד והודעת שגיאה בשישה כרטיסים לאחר תגובות 503. הצעד הבא הוא לבדוק שימוש חוזר במטמון ולתרגל `staleTime`.
+
+ב־Chrome עם תגובות דמה ומעבר מדומה מלשונית מוסתרת לגלויה, ברירת המחדל של `staleTime` הובילה לשבע בקשות נוספות אחרי שבע הבקשות הראשונות. עם הגדרה זמנית של 300000 מילישניות נשארו שבע בקשות בסך הכול. הצעד הבא הוא להוסיף את ההגדרה ל־`ProjectCard` ולבדוק אותה בקוד השמור.
+
+Alexey הגדיר `staleTime: 5 * 60 * 1000` ב־`ProjectCard`. Codex החזיר את שלושת תנאי התצוגה שהיו חסרים בקובץ השמור. בדיקות TypeScript, בניית Vite ו־`git diff --check` עברו. ב־Chrome מול גרסת הבנייה עם תגובות דמה הופיעו שבעה ערכי כוכבים. אחרי חזרה מדומה ללשונית מספר הבקשות נשאר שבע. הצעד הבא הוא לבדוק את התצוגה מול GitHub ולסכם את שלב 07.
+
+בבדיקת Chrome מול GitHub התקבלו שבע תגובות HTTP 200. בכל כרטיס הוצג `Stars: 0` בהתאם לערך `stargazers_count` של המאגר שלו. שלב 07 הושלם. אין שאלות פתוחות. בשלב 08 נתרגל מעברים ותגובות לפעולות משתמש.
+
 ## יומן למידה
 
 יש לעדכן בסיום כל שלב או שיחה מה נלמד, מה שונה, מה נבדק ומה נשאר פתוח.
@@ -195,3 +211,5 @@ Alexey חיבר את `src/data/projects.ts` ל־`repositories.json` באמצעו
 - שלב 05 — Alexey תרגל CSS Custom Properties, ייבוא CSS ב־Vite, טיפוגרפיה, Flexbox, פסאודו־מחלקות, Media Queries, מחלקות לשימוש חוזר, `clamp()`, CSS Grid, `flex-wrap`, שקיפות, צל ו־Frosted Glass. הושלמו עיצוב גלובלי, Header, Hero, Projects ו־ProjectCard בהתאם לפלטת Walnut & Eucalyptus. בדיקות TypeScript, בניית Vite ותצוגת הדפדפן במחשב ובמובייל עברו. אומתו ה־commit, המיזוג ל־`main` ומחיקת ענף הפיתוח. אין שאלות פתוחות.
 
 - שלב 06 — Alexey תרגל REST API, fetch, async/await, בדיקת תגובות, JSON, טיפוסים, חלוקה לעמודים ומיפוי מאגרים לכרטיסי פרויקט. מימוש הסנכרון הידני נבדק מול GitHub, ב־Chrome ובשלושה תרחישי דמה. נותר לתזמן את הסנכרון בשלב הפרסום.
+
+- שלב 07 — Alexey תרגל חיבור מטמון משותף באמצעות `QueryClientProvider` והגדרת `staleTime`. חיברנו את הכרטיסים ל־`useQuery` עם מפתח לכל מאגר. בדיקות הטיפוסים והבנייה עברו. ב־Chrome אומתו טעינה, שגיאה, שימוש חוזר במטמון והתאמה לנתוני GitHub.
