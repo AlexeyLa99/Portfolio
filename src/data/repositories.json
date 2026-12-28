@@ -30,6 +30,12 @@
     "html_url": "https://github.com/AlexeyLa99/oop1_project--Cat-and-Mouse-game-SFML-"
   },
   {
+    "name": "Portfolio",
+    "description": "Personal portfolio built with React, TypeScript and Vite.",
+    "language": null,
+    "html_url": "https://github.com/AlexeyLa99/Portfolio"
+  },
+  {
     "name": "web-crawler-java",
     "description": null,
     "language": "Java",
