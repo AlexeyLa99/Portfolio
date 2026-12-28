@@ -2,14 +2,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles/global.css';
 import '@fontsource-variable/dm-sans';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const root = createRoot(document.getElementById('root') as HTMLElement);
 
-const queryClient = new QueryClient();
-
-root.render(
-    <QueryClientProvider client={queryClient}>
-        <App />
-    </QueryClientProvider>
-);
+root.render(<App />);

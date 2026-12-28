@@ -1,0 +1,19 @@
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.social-links a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
