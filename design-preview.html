@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alexey Laikov · Portfolio preview</title>
+    <style>
+        @font-face {
+            font-family: "DM Sans";
+            src: url("./node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2");
+            font-weight: 100 1000;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: auto;
+            width: min(1120px, 90%);
+            background: #f3efe9;
+            color: #292d32;
+            font: 1rem/1.55 "DM Sans", sans-serif;
+        }
+        a { color: inherit; text-underline-offset: .3em; }
+        a:hover { color: #426451; }
+        header, nav, footer, .links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        header, footer {
+            justify-content: space-between;
+            padding-block: 1.75rem;
+        }
+        header strong { font-size: 1.25rem; letter-spacing: -.04em; }
+        nav a { text-decoration: none; font-weight: 550; }
+        nav a:hover { text-decoration: underline; }
+        h1, h2, h3, p { margin: 0; }
+        h1, h2, h3 { line-height: 1.08; letter-spacing: -.05em; }
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 7rem);
+            font-weight: 800;
+            letter-spacing: -.055em;
+            line-height: 1.05;
+        }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; }
+        h3 { font-size: 1.5rem; font-weight: 600; }
+        .hero {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            align-items: center;
+            padding: clamp(3rem, 8vw, 7rem) 0;
+        }
+        .hero p { font-size: clamp(1.2rem, 2vw, 1.55rem); margin: 1rem 0 2rem; }
+        .button {
+            display: inline-block;
+            padding: .85rem 1.45rem;
+            border-radius: 2rem;
+            background: #527865;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .hero p.hero-role {
+            margin: 0 0 1rem;
+            font-size: clamp(1rem, 1.5vw, 1.25rem);
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+        .button:hover { color: white; background: #426451; }
+        .scene {
+            --size: clamp(8rem, 17vw, 13rem);
+            display: grid;
+            place-items: center;
+            height: calc(var(--size) * 1.7);
+            background: radial-gradient(ellipse, #d5c7b8 0%, transparent 70%);
+        }
+        .cube {
+            width: var(--size);
+            height: var(--size);
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-26deg) rotateY(-36deg);
+        }
+        .face {
+            position: absolute;
+            inset: 0;
+            border: 1px solid #ffffff60;
+            border-radius: 5%;
+            box-shadow: inset 0 0 1.2rem #ffffff25;
+            transform: translateZ(calc(var(--size) / 2));
+            background: linear-gradient(135deg, #86a795, #527865);
+        }
+        .side {
+            transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
+            background: repeating-linear-gradient(84deg, #927963, #876a54 3px, #765844 6px);
+        }
+        .top {
+            transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
+            background: linear-gradient(125deg, #fff, #d5c7b8);
+        }
+        section { padding-block: 2.5rem; }
+        .experience, .about {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1.5rem;
+            border-top: 1px solid #d5c7b8;
+        }
+        .experience p, .about p { max-width: 60ch; font-size: 1.1rem; }
+        .experience p { margin-top: .85rem; }
+        .projects-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .5rem;
+        }
+        .projects-heading button {
+            width: 2.75rem;
+            height: 2.75rem;
+            border: 1px solid #527865;
+            border-radius: 50%;
+            background: #527865;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        .projects-heading button:disabled {
+            background: transparent;
+            border-color: #d5c7b8;
+            color: #927963;
+            cursor: default;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .track { scroll-behavior: smooth; }
+        }
+        .track {
+            margin-top: 1.5rem;
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: calc((100% - 2rem) / 3);
+            gap: 1rem;
+            padding: 1rem;
+            background: #d5c7b850;
+            border-radius: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-padding: 1rem;
+            scrollbar-color: #927963 transparent;
+        }
+        article {
+            background: #ffffffb0;
+            border: 1px solid #d5c7b8;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            scroll-snap-align: start;
+            display: grid;
+            gap: 1rem;
+            grid-template-rows: auto 1fr auto;
+        }
+        article a { font-weight: 600; color: #426451; }
+        footer { border-top: 1px solid #d5c7b8; padding-block: 3rem; }
+        @media (max-width: 950px) {
+            .track { grid-auto-columns: calc((100% - 1rem) / 2); }
+        }
+        @media (max-width: 680px) {
+            header, nav { gap: .85rem; }
+            .hero, .experience, .about { grid-template-columns: 1fr; }
+            .hero { gap: 2rem; padding-block: 2rem; }
+            .track { grid-auto-columns: 100%; }
+            .scene { --size: 8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>Alexey Laikov</strong>
+        <nav aria-label="Main">
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <main>
+        <div class="hero">
+            <div>
+                <p class="hero-role">Software Engineer</p>
+                <h1>Alexey Laikov</h1>
+                <p>I build web applications and backend systems.</p>
+                <a class="button" href="#experience">View my work ↓</a>
+            </div>
+            <div class="scene" aria-hidden="true">
+                <div class="cube">
+                    <div class="face"></div>
+                    <div class="face side"></div>
+                    <div class="face top"></div>
+                </div>
+            </div>
+        </div>
+        <section class="experience" id="experience">
+            <h2>Experience</h2>
+            <div>
+                <h3>Client work · Studio70</h3>
+                <p>I built a bilingual health questionnaire for Studio70, a tattoo studio. The server checks appointment details and encrypts the answers before saving them.</p>
+            </div>
+        </section>
+        <section id="projects">
+            <div class="projects-heading">
+                <h2>Projects</h2>
+                <div>
+                    <button type="button" aria-label="Previous project" disabled>←</button>
+                    <button type="button" aria-label="Next project">→</button>
+                </div>
+            </div>
+            <div class="track" tabindex="0" role="group" aria-label="Project cards">
+                <article>
+                    <h3>Concurrent Web Crawler</h3>
+                    <p>Multithreaded web crawling and content analysis with Java and Maven.</p>
+                    <a href="https://github.com/AlexeyLa99/web-crawler-java">View code ↗</a>
+                </article>
+                <article>
+                    <h3>Portfolio</h3>
+                    <p>A personal website built with React, TypeScript and Vite.</p>
+                    <a href="https://github.com/AlexeyLa99/Portfolio">View code ↗</a>
+                </article>
+                <article>
+                    <h3>Wildlife AI Monitor</h3>
+                    <p>React · TypeScript</p>
+                    <a href="https://github.com/AlexeyLa99/Wildlife-AI-Monitor-React">View code ↗</a>
+                </article>
+                <article>
+                    <h3>London Smart Meters</h3>
+                    <p>Python</p>
+                    <a href="https://github.com/AlexeyLa99/london-smart-meters">View code ↗</a>
+                </article>
+            </div>
+        </section>
+        <section class="about" id="about">
+            <h2>About</h2>
+            <p>I enjoy working across the stack, from the way a form feels on a phone to how the server handles a failed submission.</p>
+        </section>
+    </main>
+    <footer id="contact">
+        <h2>Contact</h2>
+        <div class="links">
+            <a href="https://www.linkedin.com/in/alexey-laikov/">LinkedIn ↗</a>
+            <a href="https://github.com/AlexeyLa99">GitHub ↗</a>
+        </div>
+    </footer>
+    <script>
+        const track = document.querySelector(".track");
+        const [previous, next] = document.querySelectorAll(".projects-heading button");
+        function move(direction) {
+            const distance = track.children[1].offsetLeft - track.children[0].offsetLeft;
+            track.scrollBy({ left: direction * distance });
+        }
+        function updateButtons() {
+            previous.disabled = track.scrollLeft <= 1;
+            next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+        }
+        previous.onclick = () => move(-1);
+        next.onclick = () => move(1);
+        track.addEventListener("scroll", updateButtons);
+        window.addEventListener("resize", updateButtons);
+    </script>
+</body>
+</html>

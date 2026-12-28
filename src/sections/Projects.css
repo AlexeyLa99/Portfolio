@@ -1,5 +1,75 @@
-.projects-grid {
+.projects-heading,
+.projects-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.projects-heading {
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.projects-heading h2 {
+    scroll-margin-top: 1.5rem;
+}
+
+.projects-controls button {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--color-walnut);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.projects-controls button:disabled {
+    background: transparent;
+    color: var(--color-walnut);
+    border-color: var(--color-surface);
+    cursor: default;
+}
+
+.projects-track {
+    --gap: 1rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 1.5rem;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: var(--gap);
+    padding: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gap);
+    scrollbar-color: var(--color-walnut) transparent;
+}
+
+.projects-track > .project-card {
+    scroll-snap-align: start;
+    overflow-wrap: anywhere;
+}
+
+.projects-track:focus-visible,
+.projects-controls button:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+@media (min-width: 700px) {
+    .projects-track {
+        grid-auto-columns: calc((100% - var(--gap)) / 2);
+    }
+}
+
+@media (min-width: 1024px) {
+    .projects-track {
+        grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .projects-track {
+        scroll-behavior: smooth;
+    }
 }

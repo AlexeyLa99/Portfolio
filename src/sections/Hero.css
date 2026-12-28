@@ -1,20 +1,114 @@
 .hero {
-    padding-block: clamp(3rem, 8vw, 7rem);
+    display: grid;
+    align-items: center;
+    gap: 1.25rem;
+    padding-block: clamp(1.25rem, 4vw, 3rem);
+}
+
+.hero > div:first-child {
+    container-type: inline-size;
 }
 
 .hero h1 {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    line-height: 1.1;
-    margin: 0 0 1.5rem;
+    font-size: clamp(2.5rem, 16.5cqi, 7rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+    margin: 0 0 1rem;
 }
 
-.hero button {
-    background-color: var(--color-eucalyptus);
+.hero p {
+    max-width: 60ch;
+    text-wrap: balance;
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    margin: 0;
+}
+
+.hero .hero-role {
+    margin-bottom: 1rem;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+    margin-top: 2rem;
+}
+
+.projects-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 2rem;
+    background: var(--color-eucalyptus);
     color: white;
-    font: inherit;
-    font-weight: 600;
-    padding: 0.75rem 1.25rem;
-    border: none;
-    border-radius: 0.75rem;
-    cursor: pointer;
+    text-decoration: none;
+    font-weight: 650;
+}
+
+.projects-link:hover {
+    background: #426451;
+}
+
+.hero-actions a:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 4px;
+}
+
+.hero-visual {
+    display: grid;
+    place-items: center;
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 13rem;
+    justify-self: center;
+}
+
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    bottom: -2%;
+    left: 10%;
+    width: 92%;
+    height: 19%;
+    background:
+        radial-gradient(ellipse at 48% 52%, rgb(58 39 22 / 34%), transparent 48%),
+        radial-gradient(ellipse, rgb(65 43 29 / 30%), transparent 70%);
+    filter: blur(10px);
+}
+
+.hero-visual canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.cube-fallback {
+    background: url('./cube-cluster.png') center / contain no-repeat;
+}
+
+@media (max-width: 767px) {
+    .hero-actions {
+        margin-top: 1.25rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .hero {
+        grid-template-columns: 3fr 2fr;
+        gap: 2rem;
+    }
+
+    .hero-visual {
+        max-width: 26rem;
+    }
 }

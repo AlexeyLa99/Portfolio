@@ -1,24 +1,18 @@
-import SocialLink from './SocialLink';
-import { SocialLinkData } from '../types/socialLink';
 import './Header.css';
 
 export default function Header() {
-    const socialLinks: SocialLinkData[] = [
-        { label: "GitHub", href: "https://github.com/AlexeyLa99" },
-        { label: "LinkedIn", href: "https://www.linkedin.com/in/alexey-laikov/" },
-    ];
-
     return (
-        <header className="site-header container">
-            <h2>Alexey Laikov</h2>
-            <nav>
-                <ul className="social-links">
-                    {socialLinks.map((link) => (
-                        <li key={link.href}>
-                            <SocialLink label={link.label} href={link.href} />
-                        </li>
-                    ))}
-                </ul>
+        <header className="site-header container" id="top">
+            <a className="site-logo" href="#top" aria-label="Alexey Laikov — Back to top">
+                <span className="logo-mark" aria-hidden="true" />
+            </a>
+            <nav className="site-nav" aria-label="Main">
+                <a href="#projects-title">Projects</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a className="contact-link" href="#contact">
+                    Let’s talk <span aria-hidden="true">↓</span>
+                </a>
             </nav>
         </header>
     );
