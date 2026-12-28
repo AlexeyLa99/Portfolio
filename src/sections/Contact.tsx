@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { linkedInUrl } from '../data/socialLinks';
+import { email, linkedInUrl } from '../data/socialLinks';
 import './Contact.css';
-
-const email = 'Alexey.La19735@gmail.com';
 
 export default function Contact() {
     const [feedback, setFeedback] = useState('');

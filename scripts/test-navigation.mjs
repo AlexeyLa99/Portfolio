@@ -85,6 +85,17 @@ try {
         await page.goto(server.resolvedUrls.local[0]);
         await projectsLink.waitFor({ state: 'visible' });
         await page.keyboard.press('Tab');
+        const skipLink = page.getByRole('link', { name: 'Skip to main content' });
+        assert.ok(await skipLink.evaluate(link => link.matches(':focus-visible')));
+        await page.keyboard.press('Enter');
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'main-content');
+        await page.keyboard.press('Tab');
+        assert.ok(await page.getByRole('link', { name: 'View projects' }).evaluate(link => link.matches(':focus-visible')));
+
+        await page.goto(server.resolvedUrls.local[0]);
+        await projectsLink.waitFor({ state: 'visible' });
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Tab');
         await page.keyboard.press('Tab');
         assert.ok(await projectsLink.evaluate(link => link.matches(':focus-visible')));
         await page.keyboard.press('Enter');
@@ -107,7 +118,7 @@ try {
         for (const [index, target] of ['about', 'skills', 'contact'].entries()) {
             await page.goto(server.resolvedUrls.local[0]);
             await projectsLink.waitFor({ state: 'visible' });
-            for (let step = 0; step < index + 3; step++) {
+            for (let step = 0; step < index + 4; step++) {
                 await page.keyboard.press('Tab');
             }
             assert.equal(await page.evaluate(() => document.activeElement.hash), '#' + target);
@@ -127,6 +138,15 @@ try {
         await status.getByText('Email copied.', { exact: true }).waitFor({ timeout: 5000 });
         assert.equal(await page.evaluate(() => window.copiedText), 'Alexey.La19735@gmail.com');
         console.log('Menu and keyboard email copy passed');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Tab');
+        const statement = page.locator('.accessibility-statement');
+        assert.ok(await statement.locator('summary').evaluate(summary => summary.matches(':focus-visible')));
+        await page.keyboard.press('Enter');
+        await page.keyboard.press('Tab');
+        assert.ok(await statement.locator('a').evaluate(link => link.matches(':focus-visible')));
+        assert.equal(await statement.locator('a').getAttribute('href'), 'mailto:Alexey.La19735@gmail.com');
+        console.log('Accessibility statement passed');
         await page.close();
     }
 } finally {

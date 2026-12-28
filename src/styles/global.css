@@ -31,6 +31,7 @@ body {
 }
 
 main h2 {
+    overflow-wrap: anywhere;
     margin: 0;
     font-size: clamp(1.75rem, 3.5vw, 2.5rem);
     letter-spacing: -0.04em;
@@ -38,6 +39,7 @@ main h2 {
 
 .profile-section {
     display: grid;
+    overflow-wrap: anywhere;
     gap: 1.25rem;
     margin-top: clamp(3rem, 7vw, 5rem);
     padding-top: clamp(2rem, 4vw, 3rem);
@@ -60,6 +62,43 @@ main h2 {
 
 main.container {
     padding-bottom: 3rem;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1;
+    padding: 0.5rem 1rem;
+    background: var(--color-text);
+    color: white;
+    transform: translateY(-150%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.accessibility-statement {
+    max-width: 65ch;
+    padding-bottom: 2rem;
+    overflow-wrap: anywhere;
+}
+
+.accessibility-statement summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding-block: 0.5rem;
+}
+
+.accessibility-statement a {
+    color: inherit;
+}
+
+.skip-link:focus-visible,
+.accessibility-statement :focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 3px;
 }
 
 @media (max-width: 560px) {

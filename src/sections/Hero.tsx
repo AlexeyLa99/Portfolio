@@ -1,6 +1,8 @@
 import './Hero.css';
-import CubeCluster from '../components/CubeCluster';
+import { lazy, Suspense } from 'react';
 import SocialLinks from '../components/SocialLinks';
+
+const CubeCluster = lazy(() => import('../components/CubeCluster'));
 
 export default function Hero() {
     const name = 'Alexey Laikov';
@@ -19,7 +21,9 @@ export default function Hero() {
                 </div>
             </div>
             <div className="hero-visual" aria-hidden="true">
-                <CubeCluster />
+                <Suspense fallback={<canvas className="cube-fallback" />}>
+                    <CubeCluster />
+                </Suspense>
             </div>
         </section>
     );

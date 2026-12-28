@@ -43,8 +43,16 @@ export default function Skills() {
                                 ))}
                             </ul>
                             <p>{example}</p>
-                            {projectId === 'studio70' && <a href="#studio70">Studio70 ↑</a>}
-                            {project && <a href={project.githubUrl}>{project.title} ↗</a>}
+                            {projectId === 'studio70' && (
+                                <a href="#studio70">
+                                    Studio70 <span aria-hidden="true">↑</span>
+                                </a>
+                            )}
+                            {project && (
+                                <a href={project.githubUrl}>
+                                    {project.title} <span aria-hidden="true">↗</span>
+                                </a>
+                            )}
                         </div>
                     );
                 })}

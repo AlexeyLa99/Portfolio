@@ -1,11 +1,13 @@
 .hero {
     display: grid;
+    overflow-wrap: anywhere;
     align-items: center;
     gap: 1.25rem;
     padding-block: clamp(1.25rem, 4vw, 3rem);
 }
 
 .hero > div:first-child {
+    min-width: 0;
     container-type: inline-size;
 }
 
@@ -41,6 +43,7 @@
 }
 
 .projects-link {
+    max-width: 100%;
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
